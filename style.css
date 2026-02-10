@@ -1,0 +1,209 @@
+:root {
+  --primary: #ff8fa3;
+  --dark: #590d22;
+  --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--dark);
+  overflow-x: hidden;
+  padding: 20px; /* Padding luar biar gak mentok di HP */
+}
+
+/* Container Utama - Glassmorphism */
+.card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px; /* Ukuran pas buat konten vertikal/HP */
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-family: "Sacramento", cursive;
+  font-size: 3rem;
+  color: #ff4d6d;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Foto Profile dengan Animasi Breathing */
+.profile-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.25);
+  margin: 0 auto 1.5rem auto;
+  display: block;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Timer Box */
+.timer-box {
+  background: white;
+  padding: 1rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.timer-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 5px;
+}
+.timer-count {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1/1; /* Kotak sempurna */
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Button Action */
+.btn-main {
+  background: linear-gradient(90deg, #ff4d6d, #ff8fa3);
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent; /* Ilangin highlight biru di Android */
+}
+
+.btn-main:active {
+  transform: scale(0.96);
+}
+
+/* Background Hearts */
+.hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Floating Heart Animation - Moved from JS injection */
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* RESPONSIVE TWEAKS */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+  h1 {
+    font-size: 2.5rem;
+  }
+  .profile-img {
+    width: 120px;
+    height: 120px;
+  }
+  .timer-count {
+    font-size: 0.95rem;
+  }
+  .btn-main {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Music Toggle Button */
+.music-toggle {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #aaa;
+    cursor: pointer;
+}
+
+/* Romantic Messages */
+.romantic-messages {
+    font-size: 1rem;
+    font-style: italic;
+    color: #ff4d6d;
+    margin-bottom: 1.5rem;
+    min-height: 1.5em;
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1;
+    font-weight: 500;
+}
+
+.fade-out {
+    opacity: 0;
+}

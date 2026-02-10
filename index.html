@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Valentine, Jule</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <div class="card">
+        <header>
+            <h1>Hi, Jule</h1>
+            <p>Scroll down, I have something for you.</p>
+        </header>
+
+        <img src="/gambar/pp.jpeg" alt="Jule" class="profile-img">
+
+        <div class="timer-box">
+            <div class="timer-label">We've been together for</div>
+            <div class="timer-count" id="timer">Calculating...</div>
+        </div>
+
+        <div class="romantic-messages" id="romantic-messages">
+            You are my everything 💖
+        </div>
+
+        <div class="gallery">
+            <img src="/gambar/g2.png" alt="us">
+            <img src="/gambar/g3.png" alt="us">
+            <img src="/gambar/g1.jpeg" alt="us">
+        </div>
+
+        <button class="btn-main" id="btn-valentine">Will you be my Valentine?</button>
+        
+        <div id="music-toggle-btn" class="music-toggle">
+            🎵 Tap to play our song
+        </div>
+
+        <audio id="bg-music" loop>
+            <source src="/music/music.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+</body>
+</html>
